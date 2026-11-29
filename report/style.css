@@ -1,0 +1,42 @@
+@page { size: A4; margin: 22mm 20mm 20mm 22mm; }
+
+body {
+  font-family: Calibri, Carlito, "Segoe UI", sans-serif;
+  font-size: 11pt;
+  line-height: 1.5;
+  color: #1d1d1d;
+}
+
+h1, h2, h3 {
+  font-family: Georgia, "DejaVu Serif", serif;
+  font-weight: bold;
+  color: #111;
+  break-after: avoid;
+}
+h1 { font-size: 20pt; margin: 0 0 4pt; }
+h2 { font-size: 14pt; margin-top: 20pt; border-bottom: 1px solid #999; padding-bottom: 2pt; }
+h3 { font-size: 11.5pt; font-style: italic; margin-top: 12pt; }
+
+.sampul { text-align: center; padding-top: 40mm; break-after: page; }
+.sampul h1 { font-size: 26pt; }
+.sampul .sub { font-family: Georgia, serif; font-style: italic; font-size: 14pt; color: #444; }
+.sampul table { margin: 18mm auto 0; }
+.sampul p { text-align: center; }
+.sampul img.logo { width: 34mm; margin: 22mm auto 0; }
+.sampul .kampus { margin-top: 6mm; font-variant: small-caps; letter-spacing: 1px; }
+
+p { text-align: justify; margin: 5pt 0; }
+
+table { border-collapse: collapse; margin: 8pt 0; font-size: 9.5pt; break-inside: avoid; }
+th { border-bottom: 1.5px solid #222; text-align: left; padding: 3pt 7pt; font-weight: 600; }
+td { border-bottom: 0.5px solid #ccc; padding: 2.5pt 7pt; }
+td, th { vertical-align: top; }
+
+code, pre { font-family: Consolas, "DejaVu Sans Mono", monospace; font-size: 9pt; }
+pre { background: #f3f1ec; padding: 6pt 9pt; border-left: 3px solid #9c6b30; white-space: pre-wrap; }
+
+img { display: block; max-width: 100%; margin: 6pt auto 2pt; break-inside: avoid; }
+em.cap { display: block; text-align: center; font-size: 9pt; color: #555; margin-bottom: 8pt; }
+
+blockquote { margin: 6pt 0; padding: 2pt 10pt; border-left: 3px solid #2f5d62; color: #333; }
+.pecah { break-before: page; }
