@@ -1,0 +1,49 @@
+video,kategori,aspek,detector,tracker,frames,TP,FP,FN,precision,recall,f1,mean_iou,position_error,track_coverage,id_switches,n_track_ids,speed_error,lying_recall,fall_events,fall_tp,fall_fp,fall_fn,fall_delay_s,det_ms,trk_ms,fps
+b01_jalan_normal,basic,baseline,FrameDiff,Centroid,660,241,69,4,0.7774,0.9837,0.8685,0.7328,19.6717,0.9837,1,4,56.5757,nan,0,0,0,0,nan,4.506,0.0842,217.8581
+b01_jalan_normal,basic,baseline,FrameDiff,Kalman,660,241,69,4,0.7774,0.9837,0.8685,0.7328,19.6717,0.9837,0,4,56.5757,nan,0,0,0,0,nan,4.506,0.1086,216.7022
+b01_jalan_normal,basic,baseline,MOG2,Centroid,660,245,135,0,0.6447,1.0,0.784,0.5826,39.0095,1.0,0,11,128.9808,nan,0,0,0,0,nan,13.0359,0.471,74.0365
+b01_jalan_normal,basic,baseline,MOG2,Kalman,660,245,135,0,0.6447,1.0,0.784,0.5826,39.0095,1.0,0,11,128.9808,nan,0,0,0,0,nan,13.0359,0.09,76.1852
+b02_jalan_diagonal,basic,ukuran objek berubah,FrameDiff,Centroid,435,232,130,30,0.6409,0.8855,0.7436,0.7919,33.9759,0.8855,0,7,113.0911,nan,0,0,0,0,nan,2.847,0.0204,348.7524
+b02_jalan_diagonal,basic,ukuran objek berubah,FrameDiff,Kalman,435,232,130,30,0.6409,0.8855,0.7436,0.7919,33.349,0.9122,1,8,128.9067,nan,0,0,0,0,nan,2.847,0.0629,343.6569
+b02_jalan_diagonal,basic,ukuran objek berubah,MOG2,Centroid,435,241,106,21,0.6945,0.9198,0.7915,0.7743,34.2678,0.9198,3,12,162.7121,nan,0,0,0,0,nan,8.1301,0.0328,122.5067
+b02_jalan_diagonal,basic,ukuran objek berubah,MOG2,Kalman,435,241,106,21,0.6945,0.9198,0.7915,0.7743,34.341,0.9351,1,11,173.5235,nan,0,0,0,0,nan,8.1301,0.0692,121.9623
+b03_jalan_lari,basic,kecepatan berubah,FrameDiff,Centroid,348,124,12,2,0.9118,0.9841,0.9466,0.657,25.6405,0.9841,0,1,103.1867,nan,0,0,0,0,nan,2.4869,0.0167,399.4335
+b03_jalan_lari,basic,kecepatan berubah,FrameDiff,Kalman,348,124,12,2,0.9118,0.9841,0.9466,0.657,25.6405,0.9841,0,1,103.1867,nan,0,0,0,0,nan,2.4869,0.0328,396.873
+b03_jalan_lari,basic,kecepatan berubah,MOG2,Centroid,348,121,157,5,0.4353,0.9603,0.599,0.5725,64.0689,0.9603,0,12,188.1904,nan,0,0,0,0,nan,6.7701,0.0405,146.8308
+b03_jalan_lari,basic,kecepatan berubah,MOG2,Kalman,348,121,157,5,0.4353,0.9603,0.599,0.5725,63.8971,0.9603,0,13,184.5431,nan,0,0,0,0,nan,6.7701,0.0768,146.0504
+b04_diam_berdiri,basic,objek diam,FrameDiff,Centroid,603,266,107,99,0.7131,0.7288,0.7209,0.6701,29.2957,0.7288,3,9,80.2485,nan,0,0,0,0,nan,2.3347,0.0236,424.0346
+b04_diam_berdiri,basic,objek diam,FrameDiff,Kalman,603,266,107,99,0.7131,0.7288,0.7209,0.6701,28.6359,0.7288,4,8,80.4123,nan,0,0,0,0,nan,2.3347,0.05,419.3425
+b04_diam_berdiri,basic,objek diam,MOG2,Centroid,603,312,258,53,0.5474,0.8548,0.6674,0.75,29.0711,0.8548,3,10,155.5605,nan,0,0,0,0,nan,7.3503,0.0497,135.1335
+b04_diam_berdiri,basic,objek diam,MOG2,Kalman,603,312,258,53,0.5474,0.8548,0.6674,0.75,29.0711,0.8548,7,12,155.5605,nan,0,0,0,0,nan,7.3503,0.0774,134.6312
+m01_dua_silang,menengah,ID tertukar,FrameDiff,Centroid,554,465,62,15,0.8824,0.9688,0.9235,0.7745,20.9812,0.9688,2,8,86.8345,nan,0,0,0,0,nan,2.3258,0.0328,423.9832
+m01_dua_silang,menengah,ID tertukar,FrameDiff,Kalman,554,465,62,15,0.8824,0.9688,0.9235,0.7745,20.5449,0.9729,2,8,78.1681,nan,0,0,0,0,nan,2.3258,0.0528,420.4096
+m01_dua_silang,menengah,ID tertukar,MOG2,Centroid,554,441,110,39,0.8004,0.9187,0.8555,0.7266,44.9172,0.9187,3,8,115.2182,nan,0,0,0,0,nan,8.346,0.0276,119.4227
+m01_dua_silang,menengah,ID tertukar,MOG2,Kalman,554,441,110,39,0.8004,0.9187,0.8555,0.7266,45.2455,0.925,5,10,117.1085,nan,0,0,0,0,nan,8.346,0.0513,119.0849
+m02_tiga_orang,menengah,multi-objek,FrameDiff,Centroid,370,410,56,30,0.8798,0.9318,0.9051,0.8046,26.0766,0.9318,1,7,161.6018,nan,0,0,0,0,nan,2.3919,0.0471,410.0032
+m02_tiga_orang,menengah,multi-objek,FrameDiff,Kalman,370,410,56,30,0.8798,0.9318,0.9051,0.8046,26.9784,0.9591,3,8,166.2759,nan,0,0,0,0,nan,2.3919,0.0655,406.9347
+m02_tiga_orang,menengah,multi-objek,MOG2,Centroid,370,303,216,137,0.5838,0.6886,0.6319,0.7369,53.8883,0.6886,11,21,335.8936,nan,0,0,0,0,nan,9.4579,0.0533,105.1401
+m02_tiga_orang,menengah,multi-objek,MOG2,Kalman,370,303,216,137,0.5838,0.6886,0.6319,0.7369,50.1935,0.6955,9,20,315.7584,nan,0,0,0,0,nan,9.4579,0.1144,104.4683
+m03_occlusion_papan,menengah,occlusion,FrameDiff,Centroid,550,222,495,19,0.3096,0.9212,0.4635,0.7524,22.4409,0.9212,1,17,73.6256,nan,0,0,0,0,nan,2.548,0.0338,387.328
+m03_occlusion_papan,menengah,occlusion,FrameDiff,Kalman,550,222,495,19,0.3096,0.9212,0.4635,0.7524,22.4409,0.9212,0,19,73.6256,nan,0,0,0,0,nan,2.548,0.0903,379.0358
+m03_occlusion_papan,menengah,occlusion,MOG2,Centroid,550,216,353,25,0.3796,0.8963,0.5333,0.7237,32.8978,0.8963,1,19,132.4838,nan,0,0,0,0,nan,6.923,0.0391,143.634
+m03_occlusion_papan,menengah,occlusion,MOG2,Kalman,550,216,353,25,0.3796,0.8963,0.5333,0.7237,32.8978,0.8963,2,19,132.4838,nan,0,0,0,0,nan,6.923,0.0922,142.5464
+m04_lampu_berkedip,menengah,perubahan cahaya,FrameDiff,Centroid,509,269,238,110,0.5306,0.7098,0.6072,0.7215,37.0789,0.7098,19,49,272.6131,nan,0,0,0,0,nan,3.0125,0.0556,325.9269
+m04_lampu_berkedip,menengah,perubahan cahaya,FrameDiff,Kalman,509,269,238,110,0.5306,0.7098,0.6072,0.7215,33.0701,0.8021,14,53,174.5144,nan,0,0,0,0,nan,3.0125,0.1052,320.7498
+m04_lampu_berkedip,menengah,perubahan cahaya,MOG2,Centroid,509,204,382,175,0.3481,0.5383,0.4228,0.5981,60.5554,0.5383,10,66,349.1905,nan,0,0,0,0,nan,9.1232,0.0608,108.8846
+m04_lampu_berkedip,menengah,perubahan cahaya,MOG2,Kalman,509,204,382,175,0.3481,0.5383,0.4228,0.5981,54.5747,0.6174,13,69,305.8419,nan,0,0,0,0,nan,9.1232,0.1076,108.332
+e01_jatuh_depan,ekstrem,deteksi jatuh,FrameDiff,Centroid,729,332,115,232,0.7427,0.5887,0.6568,0.672,23.5954,0.5887,5,9,108.6765,0.3333,1,1,0,0,0.2501,2.3681,0.0208,418.6015
+e01_jatuh_depan,ekstrem,deteksi jatuh,FrameDiff,Kalman,729,332,115,232,0.7427,0.5887,0.6568,0.672,23.5954,0.5887,5,8,108.6765,0.3333,1,1,0,0,0.2501,2.3681,0.0482,413.8529
+e01_jatuh_depan,ekstrem,deteksi jatuh,MOG2,Centroid,729,356,156,208,0.6953,0.6312,0.6617,0.7302,25.283,0.6312,1,9,95.33,0.3971,2,1,1,0,0.1501,6.6661,0.0276,149.3953
+e01_jatuh_depan,ekstrem,deteksi jatuh,MOG2,Kalman,729,356,156,208,0.6953,0.6312,0.6617,0.7302,25.283,0.6312,2,10,95.33,0.3971,1,1,0,0,0.1501,6.6661,0.0401,149.1159
+e02_jatuh_samping,ekstrem,jatuh arah lain,FrameDiff,Centroid,741,514,124,145,0.8056,0.78,0.7926,0.6783,22.3844,0.78,5,12,109.6352,0.5385,0,0,0,1,nan,2.7617,0.042,356.6688
+e02_jatuh_samping,ekstrem,jatuh arah lain,FrameDiff,Kalman,741,514,124,145,0.8056,0.78,0.7926,0.6783,22.3844,0.78,3,12,109.6352,0.5385,0,0,0,1,nan,2.7617,0.0957,349.9594
+e02_jatuh_samping,ekstrem,jatuh arah lain,MOG2,Centroid,741,447,116,212,0.794,0.6783,0.7316,0.7145,22.4817,0.6783,2,7,97.3564,0.2577,0,0,0,1,nan,10.2098,0.0238,97.7167
+e02_jatuh_samping,ekstrem,jatuh arah lain,MOG2,Kalman,741,447,116,212,0.794,0.6783,0.7316,0.7145,22.4817,0.6783,2,7,97.3564,0.2577,0,0,0,1,nan,10.2098,0.0779,97.2033
+e03_jatuh_ditolong,ekstrem,jatuh + objek menempel,FrameDiff,Centroid,938,633,220,237,0.7421,0.7276,0.7348,0.6641,31.8273,0.7276,7,18,137.5543,0.4896,1,1,0,0,0.2001,3.4026,0.0403,290.4518
+e03_jatuh_ditolong,ekstrem,jatuh + objek menempel,FrameDiff,Kalman,938,633,220,237,0.7421,0.7276,0.7348,0.6641,31.7678,0.7299,7,21,137.2148,0.4896,1,1,0,0,0.2001,3.4026,0.1463,281.7808
+e03_jatuh_ditolong,ekstrem,jatuh + objek menempel,MOG2,Centroid,938,680,311,190,0.6862,0.7816,0.7308,0.7059,31.0135,0.7816,2,17,117.2551,0.6148,1,1,0,0,0.3002,10.9498,0.0684,90.7587
+e03_jatuh_ditolong,ekstrem,jatuh + objek menempel,MOG2,Kalman,938,680,311,190,0.6862,0.7816,0.7308,0.7059,31.0135,0.7816,3,17,117.2551,0.6148,1,1,0,0,0.3002,10.9498,0.1426,90.1514
+e04_jatuh_redup,ekstrem,jatuh + gelap + multi,FrameDiff,Centroid,775,457,312,282,0.5943,0.6184,0.6061,0.6537,28.8028,0.6184,4,19,116.3242,0.5778,0,0,0,1,nan,3.7469,0.0525,263.1959
+e04_jatuh_redup,ekstrem,jatuh + gelap + multi,FrameDiff,Kalman,775,457,312,282,0.5943,0.6184,0.6061,0.6537,28.8358,0.6211,5,18,115.7879,0.5778,0,0,0,1,nan,3.7469,0.1182,258.7233
+e04_jatuh_redup,ekstrem,jatuh + gelap + multi,MOG2,Centroid,775,461,391,278,0.5411,0.6238,0.5795,0.6595,31.1322,0.6238,6,23,130.3511,0.562,0,0,0,1,nan,11.6446,0.0656,85.3953
+e04_jatuh_redup,ekstrem,jatuh + gelap + multi,MOG2,Kalman,775,461,391,278,0.5411,0.6238,0.5795,0.6595,31.2964,0.6468,6,22,138.4277,0.562,0,0,0,1,nan,11.6446,0.1266,84.9526
