@@ -1,0 +1,8 @@
+video,f0,f1,aksi,x,y,w,h
+# papan biru sedikit bergoyang di awal & akhir rekaman, tepinya terbaca sebagai objek
+m03_occlusion_papan,0,30,buang_zona,380,0,240,464
+m03_occlusion_papan,400,549,buang_zona,380,0,240,464
+# bayangan lengkung di dinding kanan saat lampu padam
+m04_lampu_berkedip,250,300,buang_zona,600,0,232,464
+# bayangan orang berbaju hitam di dinding setelah keluar frame
+e04_jatuh_redup,425,530,buang_zona,580,0,252,330

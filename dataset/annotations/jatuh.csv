@@ -1,0 +1,5 @@
+video,mulai,menyentuh_lantai,bangun,catatan
+e01_jatuh_depan,160,195,500,jatuh ke depan lalu menelungkup
+e02_jatuh_samping,255,300,520,jatuh ke samping tapi berakhir posisi duduk meringkuk
+e03_jatuh_ditolong,245,290,600,orang kedua datang sekitar frame 490
+e04_jatuh_redup,225,260,530,orang pertama lewat di depan saat korban sudah di lantai
