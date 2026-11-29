@@ -1,128 +1,121 @@
-# Final Project — Computer Vision
+# Motion Detection & Object Tracking + Deteksi Jatuh
 
-**Bahasa pemrograman:** Python  
-**Library utama:** OpenCV, NumPy, Matplotlib  
-**Anggota kelompok:** 8–9 mahasiswa
+Final Project Computer Vision, topik **P02**. Kami mendeteksi orang yang bergerak di video kamera diam, melacak lintasannya, lalu mencoba mengenali kapan seseorang jatuh hanya dari bentuk bounding box dan kecepatan vertikalnya.
 
-> **Tujuan:** Merancang, mengimplementasikan, dan mengevaluasi solusi *computer vision* untuk menyelesaikan permasalahan nyata.
+Soal tugas aslinya ada di [TUGAS.md](TUGAS.md).
 
-## 1. Pilih satu dari empat proyek
+| NIM | Nama |
+|---|---|
+| 2405315 | Muhammad Randy Kurniawan |
+| 2406326 | Zaldi Arifa |
+| 2403329 | Rizky Muhammad Ikhsan |
+| 2401148 | Daniela Ivanka Maydina Siringoringo |
 
-| Kode | Proyek | Target utama | Metode inti | Evaluasi utama |
-|---|---|---|---|---|
-| **P01** | Automatic Document Scanner | Memindai foto dokumen dengan koreksi perspektif | Filtering, Canny, contours, perspective transform | Corner error, success rate, runtime |
-| **P02** | Motion Detection & Object Tracking | Mendeteksi dan melacak pergerakan objek | Frame differencing, MOG2, contours, optical flow/tracking | Precision/recall, position error, FPS |
-| **P03** | Stereo Vision & Depth Estimation | Memperkirakan disparity/kedalaman dari pasangan stereo | Rectification, StereoBM, StereoSGBM | Disparity/depth MAE jika ada ground truth, valid-pixel rate |
-| **P04** | Visual Inspection & Object Measurement | Mengukur dimensi dan/atau memeriksa cacat visual | Thresholding/segmentation, morphology, contours, calibration | Measurement MAE, precision/recall/F1 jika klasifikasi |
+## Yang kami bandingkan
 
-### P01 — Automatic Document Scanner
+- Deteksi gerakan: **frame differencing** (selisih tiga frame) vs **MOG2**
+- Tracking: **centroid** (nearest, greedy) vs **Kalman filter** (kecepatan konstan + Hungarian)
+- Tambahan: **deteksi jatuh** dari rasio lebar/tinggi bbox dan kecepatan turun centroid
 
-**Masalah:** Memperbaiki foto dokumen yang miring atau kurang jelas menjadi hasil pemindaian yang rapi.
+## Dataset
 
-**Tahapan:**
+12 video rekaman sendiri, HP di tripod, 832×464, 60 fps, total 7.212 frame. Orangnya bergerak ke segala arah, tidak cuma kiri ke kanan.
 
-1. Ambil minimal **30 foto** dengan variasi latar, sudut, dan pencahayaan.
-2. Lakukan preprocessing menggunakan filtering dan konversi grayscale.
-3. Terapkan edge detection dan contour detection untuk mendeteksi batas dokumen.
-4. Temukan empat titik sudut (*corner*) dokumen.
-5. Lakukan perspective transform untuk mengoreksi perspektif dokumen.
-6. Terapkan thresholding atau teknik peningkatan kualitas citra untuk meningkatkan keterbacaan dokumen.
+| Basic | Menengah | Ekstrem |
+|---|---|---|
+| b01 jalan normal | m01 dua orang berpapasan | e01 jatuh ke depan |
+| b02 jalan diagonal, mendekat | m02 tiga orang | e02 jatuh ke samping |
+| b03 jalan lalu lari | m03 lewat di belakang papan | e03 jatuh lalu ditolong |
+| b04 berhenti di tengah | m04 lampu dinyalakan-dimatikan | e04 jatuh di ruangan redup |
 
-**Eksperimen wajib:** Bandingkan Gaussian vs median filtering serta global vs adaptive thresholding; uji sudut miring dan pencahayaan rendah.
+Ground truth bbox ada di `dataset/annotations/`. Kami membuatnya semi-otomatis (median latar), lalu mengecek dan mengoreksinya secara visual. Waktu kejadian jatuh dilabeli manual di `jatuh.csv`.
 
-**Output:** Citra sebelum/sesudah, visualisasi corner, hasil scan, dan tabel deteksi serta error.
-
-### P02 — Motion Detection & Object Tracking
-
-**Masalah:** Menemukan objek bergerak dan melacak lintasannya dalam video.
-
-**Tahapan:**
-
-1. Rekam minimal **10 video** dengan variasi gerakan.
-2. Ekstraksi frame dari video menggunakan OpenCV.
-3. Deteksi gerakan menggunakan frame differencing atau MOG2.
-4. Lakukan segmentasi objek bergerak dan tentukan bounding box.
-5. Lacak posisi objek menggunakan centroid tracking atau optical flow.
-6. Visualisasikan lintasan dan estimasi kecepatan dalam **pixel/detik**.
-
-**Eksperimen wajib:** Bandingkan frame differencing vs MOG2 dan dua konfigurasi tracking; uji perubahan pencahayaan, kecepatan, dan *occlusion*.
-
-**Output:** Video dengan bounding box dan lintasan, data posisi per frame, grafik, dan tabel metrik.
-
-### P03 — Stereo Vision & Depth Estimation
-
-**Masalah:** Mengestimasi jarak relatif atau kedalaman dari pasangan citra kiri–kanan.
-
-**Tahapan:**
-
-1. Siapkan stereo dataset atau sistem dua kamera.
-2. Lakukan kalibrasi dan *rectification* bila diperlukan.
-3. Konversi pasangan citra menjadi grayscale.
-4. Hitung disparity menggunakan StereoBM dan StereoSGBM.
-5. Lakukan filtering dan validasi disparity.
-6. Hitung depth **hanya jika** baseline dan focal length terkalibrasi tersedia.
-
-**Eksperimen wajib:** Bandingkan StereoBM vs StereoSGBM, variasikan *block size* dan parameter algoritma; analisis area tanpa tekstur serta *occlusion*.
-
-**Output:** Pasangan citra stereo, disparity map, visualisasi kedalaman (jika valid), serta tabel error dan runtime.
-
-> **Catatan:** Jangan mengklaim akurasi jarak dalam cm/mm tanpa kalibrasi metrik dan *ground truth* kedalaman.
-
-### P04 — Visual Inspection & Object Measurement
-
-**Masalah:** Mengukur dimensi komponen atau mendeteksi cacat/ketidaksesuaian produk dari citra.
-
-**Tahapan:**
-
-1. Pilih komponen fisik, misalnya baut atau hasil 3D printing.
-2. Ambil minimal **20 foto** komponen dengan variasi kondisi pengambilan.
-3. Lakukan segmentasi untuk memisahkan objek dari latar belakang.
-4. Terapkan operasi morfologi untuk membersihkan hasil segmentasi.
-5. Lakukan contour detection dan pengukuran fitur geometris objek.
-6. Kalibrasi skala **pixel-ke-mm** menggunakan referensi ukuran yang diketahui.
-7. Bandingkan estimasi dengan ukuran aktual dan/atau aturan toleransi yang ditetapkan.
-
-**Eksperimen wajib:** Bandingkan dua metode segmentasi, variasikan pencahayaan, dan ukur error terhadap penggaris atau jangka sorong.
-
-**Output:** Citra beranotasi, estimasi ukuran, grafik hasil vs referensi, metrik evaluasi, dan confusion matrix bila melakukan klasifikasi.
-
-## 2. Struktur folder pengumpulan program (.zip)
+## Struktur
 
 ```text
-FinalProject_KelompokXX/
-├── requirements.txt          # Dependensi Python
 ├── src/
-│   └── main.py               # Entry point program
+│   ├── main.py          # pipeline utama, jalankan ini
+│   ├── config.py        # path & parameter
+│   ├── detect.py        # FrameDiff, MOG2
+│   ├── track.py         # Centroid, Kalman
+│   ├── fall.py          # aturan deteksi jatuh
+│   ├── evaluate.py      # metrik
+│   ├── annotate.py      # pembuat ground truth
+│   ├── cek_label.py     # cek visual ground truth & label jatuh
+│   ├── experiments.py   # sweep parameter & ablasi aturan jatuh
+│   ├── plots.py         # grafik
+│   └── demo.py          # video demo
 ├── dataset/
-│   ├── raw/                  # Data mentah (atau tautan jika terlalu besar)
-│   └── annotations/          # Ground truth / anotasi jika ada
+│   ├── raw/             # 12 video
+│   └── annotations/     # bbox per frame, label jatuh, koreksi manual
 ├── results/
-│   ├── images/
-│   ├── videos/
-│   └── metrics.csv           # Hasil evaluasi kuantitatif
-├── report/
-│   └── laporan.pdf
-├── presentation/
-│   └── presentasi.pdf
-└── demo/
-    └── demo.mp4
+│   ├── metrics.csv      # 12 video x 2 detektor x 2 tracker
+│   ├── fall_rules.csv   # ablasi aturan jatuh
+│   ├── sweep_detector.csv
+│   ├── tracks/          # posisi & kecepatan per frame
+│   ├── videos/          # video hasil (bbox, lintasan, tanda jatuh)
+│   ├── images/          # mask & lembar cek ground truth
+│   └── plots/
+├── report/laporan.pdf
+├── presentation/presentasi.pdf
+└── demo/demo.mp4
 ```
 
-## 3. Format laporan (8–12 halaman, di luar lampiran)
+## Cara menjalankan
 
-1. **Pendahuluan** — latar belakang, rumusan masalah, tujuan, dan batasan.
-2. **Metodologi** — dataset, diagram pipeline, algoritma dan persamaan penting, desain eksperimen, serta metrik.
-3. **Implementasi** — arsitektur kode, parameter, dan tahapan pemrosesan beserta contoh hasil.
-4. **Hasil dan Pembahasan** — gambar/video contoh, tabel/grafik, perbandingan metode, kegagalan, dan keterbatasan.
-5. **Kesimpulan** — hasil utama dan kemungkinan pengembangan.
-6. **Referensi** — sumber metode, pustaka, dan dataset yang digunakan.
+Python 3.10 ke atas.
 
-## 4. Presentasi dan demonstrasi
+```bash
+pip install -r requirements.txt
 
-- **Presentasi:** 8 menit.
-- **Demonstrasi aplikasi:** 4 menit.
-- **Rekaman video demonstrasi** dikumpulkan bersama laporan dan berkas program dalam folder `demo/`.
+python src/main.py                    # semua video, sekitar 3 menit di laptop
+python src/main.py e01_jatuh_depan    # satu video saja
+python src/main.py --no-video         # metrik saja tanpa render
 
----
+python src/experiments.py fall        # ablasi aturan jatuh
+python src/experiments.py sweep       # variasi parameter detektor (lama, ~10 menit)
+python src/plots.py
+python src/demo.py
+```
 
-**Prinsip utama:** Tunjukkan **bagaimana** algoritma bekerja, **seberapa baik** hasilnya, dan **mengapa** terjadi keberhasilan atau kegagalan — bukan hanya menampilkan aplikasi yang berjalan.
+`imageio-ffmpeg` dipakai untuk mengubah video hasil ke H.264 supaya bisa diputar di browser. Tanpa paket itu, video tetap ditulis dalam format mp4v.
+
+### Cek ground truth dan label jatuh
+
+```bash
+python src/cek_label.py e01_jatuh_depan             # putar video dengan kotak GT dan fase jatuh
+python src/cek_label.py e01_jatuh_depan --lembar    # simpan 6 frame kunci ke results/images/
+```
+
+Saat diputar: spasi untuk jeda, `d`/`a` maju/mundur satu frame, `w`/`s` lompat 30 frame, `q` keluar. Kalau kotak hijau meleset, tambahkan baris di `dataset/annotations/koreksi_manual.csv` lalu jalankan `python src/annotate.py <video>`. Kalau frame jatuh tidak pas, ubah angkanya di `jatuh.csv`. Setelah itu jalankan ulang `main.py` supaya metriknya ikut berubah.
+
+Laporan dan slide dibangun dari `report/laporan.md` dan `presentation/make_slides.py`, lalu dicetak ke PDF lewat Edge/Chrome:
+
+```bash
+python presentation/make_slides.py
+python report/build.py
+```
+
+## Hasil singkat
+
+Rata-rata 12 video:
+
+| Konfigurasi | F1 | Error posisi (px) | ID switch | FPS |
+|---|---|---|---|---|
+| FrameDiff + Centroid | 0,75 | 26,8 | 48 | 356 |
+| FrameDiff + Kalman | 0,75 | 26,4 | 44 | 351 |
+| MOG2 + Centroid | 0,67 | 39,0 | 42 | 115 |
+| MOG2 + Kalman | 0,67 | 38,3 | 50 | 115 |
+
+- FrameDiff unggul di 9 dari 12 video dan sekitar 3 kali lebih cepat. MOG2 lebih baik saat orang mendekat ke kamera (b02) dan saat tertutup papan (m03), tapi sering meninggalkan "ghost".
+- Kalman sedikit menurunkan error posisi. Pengaruhnya ke ID switch tidak konsisten.
+- Aturan jatuh final menangkap **2 dari 4** kejadian jatuh dengan **0 alarm palsu** di 12 video, rata-rata 0,23 detik setelah korban menyentuh lantai. Konsep awal (rasio + kecepatan saja) masih memberi 6 sampai 8 alarm palsu.
+- Jatuh yang lolos: e02 (berakhir duduk, rasio bbox tidak pernah lewat 1,0) dan e04 (korban tertutup orang yang lewat).
+- Orang yang terbaring diam cepat hilang dari mask. Recall saat terbaring hanya 26 sampai 61%.
+
+Pembahasan lengkap ada di [report/laporan.pdf](report/laporan.pdf).
+
+## Catatan
+
+- Kecepatan dalam piksel/detik, kamera tidak dikalibrasi.
+- Jumlah kejadian jatuh baru 4, jadi angka deteksi jatuh belum bisa digeneralisasi.
