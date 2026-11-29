@@ -1,0 +1,57 @@
+@page { size: 338.67mm 190.5mm; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #888; font-family: Calibri, Carlito, sans-serif; color: #151515; }
+
+.s {
+  width: 338.67mm; height: 190.5mm; padding: 14mm 18mm;
+  background: #fbfaf7; position: relative; overflow: hidden;
+  break-after: page; margin: 0 auto 6mm;
+}
+.s::after {               /* garis tipis penanda halaman */
+  content: ""; position: absolute; left: 18mm; right: 18mm; bottom: 9mm;
+  border-bottom: 1px solid #d5d1c8;
+}
+.hitam { background: #111; color: #f2f2f2; }
+.hitam::after { border-color: #444; }
+
+h1 { font-family: Georgia, serif; font-size: 50pt; line-height: 1.05; margin: 6mm 0 4mm; }
+h2 { font-family: Georgia, serif; font-size: 26pt; margin: 0 0 7mm; font-weight: normal; }
+h2::before { content: ""; display: inline-block; width: 9mm; height: 3px; background: currentColor;
+             vertical-align: middle; margin-right: 4mm; }
+
+.label { font-family: Impact, "Bahnschrift", sans-serif; letter-spacing: 2px; font-size: 13pt;
+         color: #9c6b30; margin: 0 0 2mm; }
+.miring { font-family: Georgia, serif; font-style: italic; font-size: 17pt; color: #bbb; }
+.kecil { font-size: 11pt; color: #666; }
+.hitam .kecil { color: #999; }
+
+ul, ol { font-size: 15pt; line-height: 1.45; padding-left: 7mm; }
+ul.besar { font-size: 17pt; }
+ol.aturan { font-family: Consolas, monospace; font-size: 13pt; }
+
+.anggota { margin-top: 14mm; font-size: 15pt; border-collapse: collapse; }
+.anggota td { padding: 1.5mm 6mm 1.5mm 0; }
+.anggota td:first-child { font-family: Consolas, monospace; color: #999; }
+
+.dua { display: grid; grid-template-columns: 1fr 1fr; gap: 9mm; align-items: start; }
+.dua img { width: 100%; }
+.grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3mm; }
+.grid figure { margin: 0; }
+.grid img { width: 100%; display: block; filter: grayscale(0.25); }
+.grid figcaption { font-family: Consolas, monospace; font-size: 8.5pt; color: #555; }
+
+img.lebar { display: block; width: 100%; max-height: 125mm; object-fit: contain; }
+img.sedang { display: block; width: 88%; margin: 4mm auto 0; }
+
+.alur { display: flex; align-items: center; gap: 3mm; margin: 4mm 0 9mm; }
+.alur span { border: 1.5px solid #222; padding: 4mm 3mm; text-align: center; font-size: 12.5pt;
+             flex: 1; background: #fff; }
+.alur i { font-size: 10pt; color: #777; }
+.alur b { font-size: 16pt; }
+
+table.angka { border-collapse: collapse; font-size: 12pt; }
+table.angka th { font-family: "Bahnschrift", sans-serif; text-align: right; border-bottom: 2px solid #222; padding: 1.5mm 4mm; }
+table.angka td { font-family: Consolas, monospace; text-align: right; padding: 1.2mm 4mm; border-bottom: 1px solid #ddd; }
+table.angka td:first-child, table.angka th:first-child { text-align: left; font-family: Calibri, sans-serif; }
+
+@media print { body { background: none; } .s { margin: 0; } }

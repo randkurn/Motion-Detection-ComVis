@@ -1,0 +1,152 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Presentasi P02</title>
+<style>@page { size: 338.67mm 190.5mm; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #888; font-family: Calibri, Carlito, sans-serif; color: #151515; }
+
+.s {
+  width: 338.67mm; height: 190.5mm; padding: 14mm 18mm;
+  background: #fbfaf7; position: relative; overflow: hidden;
+  break-after: page; margin: 0 auto 6mm;
+}
+.s::after {               /* garis tipis penanda halaman */
+  content: ""; position: absolute; left: 18mm; right: 18mm; bottom: 9mm;
+  border-bottom: 1px solid #d5d1c8;
+}
+.hitam { background: #111; color: #f2f2f2; }
+.hitam::after { border-color: #444; }
+
+h1 { font-family: Georgia, serif; font-size: 50pt; line-height: 1.05; margin: 6mm 0 4mm; }
+h2 { font-family: Georgia, serif; font-size: 26pt; margin: 0 0 7mm; font-weight: normal; }
+h2::before { content: ""; display: inline-block; width: 9mm; height: 3px; background: currentColor;
+             vertical-align: middle; margin-right: 4mm; }
+
+.label { font-family: Impact, "Bahnschrift", sans-serif; letter-spacing: 2px; font-size: 13pt;
+         color: #9c6b30; margin: 0 0 2mm; }
+.miring { font-family: Georgia, serif; font-style: italic; font-size: 17pt; color: #bbb; }
+.kecil { font-size: 11pt; color: #666; }
+.hitam .kecil { color: #999; }
+
+ul, ol { font-size: 15pt; line-height: 1.45; padding-left: 7mm; }
+ul.besar { font-size: 17pt; }
+ol.aturan { font-family: Consolas, monospace; font-size: 13pt; }
+
+.anggota { margin-top: 14mm; font-size: 15pt; border-collapse: collapse; }
+.anggota td { padding: 1.5mm 6mm 1.5mm 0; }
+.anggota td:first-child { font-family: Consolas, monospace; color: #999; }
+
+.dua { display: grid; grid-template-columns: 1fr 1fr; gap: 9mm; align-items: start; }
+.dua img { width: 100%; }
+.grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3mm; }
+.grid figure { margin: 0; }
+.grid img { width: 100%; display: block; filter: grayscale(0.25); }
+.grid figcaption { font-family: Consolas, monospace; font-size: 8.5pt; color: #555; }
+
+img.lebar { display: block; width: 100%; max-height: 125mm; object-fit: contain; }
+img.sedang { display: block; width: 88%; margin: 4mm auto 0; }
+
+.alur { display: flex; align-items: center; gap: 3mm; margin: 4mm 0 9mm; }
+.alur span { border: 1.5px solid #222; padding: 4mm 3mm; text-align: center; font-size: 12.5pt;
+             flex: 1; background: #fff; }
+.alur i { font-size: 10pt; color: #777; }
+.alur b { font-size: 16pt; }
+
+table.angka { border-collapse: collapse; font-size: 12pt; }
+table.angka th { font-family: "Bahnschrift", sans-serif; text-align: right; border-bottom: 2px solid #222; padding: 1.5mm 4mm; }
+table.angka td { font-family: Consolas, monospace; text-align: right; padding: 1.2mm 4mm; border-bottom: 1px solid #ddd; }
+table.angka td:first-child, table.angka th:first-child { text-align: left; font-family: Calibri, sans-serif; }
+
+@media print { body { background: none; } .s { margin: 0; } }
+</style></head><body>
+<section class="s hitam judul">
+<p class="kecil">FINAL PROJECT COMPUTER VISION &middot; P02</p>
+<h1>Motion Detection<br>&amp; Object Tracking</h1>
+<p class="miring">plus deteksi orang jatuh dari bentuk bbox dan kecepatan vertikal</p>
+<table class="anggota">
+<tr><td>2405315</td><td>Muhammad Randy Kurniawan</td></tr>
+<tr><td>2406326</td><td>Zaldi Arifa</td></tr>
+<tr><td>2403329</td><td>Rizky Muhammad Ikhsan</td></tr>
+<tr><td>2401148</td><td>Daniela Ivanka Maydina Siringoringo</td></tr>
+</table></section>
+<section class="s ">
+<h2>Apa yang kami kerjakan</h2>
+<div class="dua">
+<div><p class="label">WAJIB</p>
+<ul><li>Rekam &ge; 10 video, deteksi gerakan, bbox, tracking</li>
+<li>Bandingkan <b>FrameDiff vs MOG2</b> dan dua konfigurasi tracking</li>
+<li>Uji cahaya, kecepatan, occlusion</li></ul></div>
+<div><p class="label">TAMBAHAN KAMI</p>
+<ul><li>Orang bergerak ke segala arah, tidak hanya kiri&ndash;kanan</li>
+<li><b>Deteksi jatuh</b>: bbox berubah dari tegak ke rebah + centroid turun cepat</li>
+<li>Cek apakah orang yang terbaring diam masih terdeteksi</li></ul></div>
+</div></section>
+<section class="s ">
+<h2>Dataset: 12 video, 3 tingkat</h2>
+<div class="grid"><figure><img src="assets/b01_jalan_normal.jpg"><figcaption>b01_jalan_normal</figcaption></figure><figure><img src="assets/b02_jalan_diagonal.jpg"><figcaption>b02_jalan_diagonal</figcaption></figure><figure><img src="assets/b03_jalan_lari.jpg"><figcaption>b03_jalan_lari</figcaption></figure><figure><img src="assets/b04_diam_berdiri.jpg"><figcaption>b04_diam_berdiri</figcaption></figure><figure><img src="assets/m01_dua_silang.jpg"><figcaption>m01_dua_silang</figcaption></figure><figure><img src="assets/m02_tiga_orang.jpg"><figcaption>m02_tiga_orang</figcaption></figure><figure><img src="assets/m03_occlusion_papan.jpg"><figcaption>m03_occlusion_papan</figcaption></figure><figure><img src="assets/m04_lampu_berkedip.jpg"><figcaption>m04_lampu_berkedip</figcaption></figure><figure><img src="assets/e01_jatuh_depan.jpg"><figcaption>e01_jatuh_depan</figcaption></figure><figure><img src="assets/e02_jatuh_samping.jpg"><figcaption>e02_jatuh_samping</figcaption></figure><figure><img src="assets/e03_jatuh_ditolong.jpg"><figcaption>e03_jatuh_ditolong</figcaption></figure><figure><img src="assets/e04_jatuh_redup.jpg"><figcaption>e04_jatuh_redup</figcaption></figure></div>
+<p class="kecil">HP di tripod, 832&times;464, 60 fps. Total 7212 frame.
+Ground truth bbox semi-otomatis (median latar) lalu dicek manual.</p></section>
+<section class="s ">
+<h2>Pipeline</h2>
+<div class="alur">
+<span>frame<br><i>resize &frac12;</i></span><b>&rarr;</b>
+<span>FrameDiff<br>/ MOG2</span><b>&rarr;</b>
+<span>morfologi<br>+ kontur</span><b>&rarr;</b>
+<span>bbox<br><i>gabung yang dekat</i></span><b>&rarr;</b>
+<span>Centroid<br>/ Kalman</span><b>&rarr;</b>
+<span>lintasan, px/s,<br>deteksi jatuh</span>
+</div>
+<div class="dua kecil">
+<div><p class="label">FRAMEDIFF</p><p>Selisih tiga frame berjarak 3. Ambang naik otomatis kalau kecerahan global berubah.</p></div>
+<div><p class="label">MOG2</p><p>history 400, varThreshold 50 (hasil sweep), bayangan dibuang. Learning rate dipercepat saat lampu berubah.</p></div>
+</div>
+<div class="dua kecil">
+<div><p class="label">CENTROID</p><p>Greedy nearest centroid, maks 60 px.</p></div>
+<div><p class="label">KALMAN</p><p>Kecepatan konstan + Hungarian. Track tetap jalan &le; 10 frame saat objek hilang.</p></div>
+</div></section>
+<section class="s ">
+<h2>Mask kedua detektor</h2>
+<img class="lebar" src="../results/images/mask_m04_lampu_berkedip.jpg">
+<p class="kecil">kiri: frame &middot; tengah: FrameDiff &middot; kanan: MOG2 &nbsp;(m04, lampu dinyalakan-dimatikan)</p></section>
+<section class="s ">
+<h2>F1 deteksi per video</h2>
+<img class="lebar" src="../results/plots/f1_per_video.png"></section>
+<section class="s ">
+<h2>Rata-rata 12 video</h2>
+<table class="angka"><tr><th>konfigurasi</th><th>P</th><th>R</th><th>F1</th><th>err px</th><th>ID sw</th><th>FPS</th></tr><tr><td>FrameDiff + Centroid</td><td>0.71</td><td>0.82</td><td>0.75</td><td>26.8</td><td>48</td><td>356</td></tr><tr><td>FrameDiff + Kalman</td><td>0.71</td><td>0.82</td><td>0.75</td><td>26.4</td><td>44</td><td>351</td></tr><tr><td>MOG2 + Centroid</td><td>0.60</td><td>0.79</td><td>0.67</td><td>39.0</td><td>42</td><td>115</td></tr><tr><td>MOG2 + Kalman</td><td>0.60</td><td>0.79</td><td>0.67</td><td>38.3</td><td>50</td><td>115</td></tr></table>
+<img class="sedang" src="../results/plots/ringkasan_konfigurasi.png"></section>
+<section class="s ">
+<h2>Lintasan</h2>
+<div class="dua"><img src="../results/plots/m02_tiga_orang_lintasan.png"><img src="../results/plots/e03_jatuh_ditolong_lintasan.png"></div>
+<div class="dua"><img src="../results/plots/b03_jalan_lari_kecepatan.png"><img src="../results/plots/m03_occlusion_papan_lintasan.png"></div></section>
+<section class="s ">
+<h2>Deteksi jatuh</h2>
+<div class="dua">
+<div><ol class="aturan">
+<li>rasio w/h &gt; 1,0 (rebah)</li>
+<li>&le; 1 s sebelumnya rasio &lt; 0,6 dan tinggi &ge; 35% frame</li>
+<li>kecepatan turun centroid &gt; 150 px/s</li>
+<li>kotak tidak menempel tepi frame</li>
+<li>rebah bertahan 0,3 s</li></ol>
+<p class="kecil">Nomor 1&ndash;3 dari konsep awal. Nomor 4&ndash;5 kami tambah setelah melihat alarm palsu.</p></div>
+<img src="../results/plots/e01_jatuh_depan_jatuh.png"></div></section>
+<section class="s ">
+<h2>Ablasi aturan jatuh</h2>
+<div class="dua kecil">
+<div><p class="label">FRAMEDIFF + KALMAN</p><table class="angka"><tr><th>aturan</th><th>TP</th><th>FP</th><th>delay s</th></tr><tr><td>1 rasio saja</td><td>2/4</td><td>11</td><td>-0.16</td></tr><tr><td>2 rasio + vy (konsep awal)</td><td>2/4</td><td>6</td><td>-0.16</td></tr><tr><td>3 + abaikan tepi frame</td><td>2/4</td><td>4</td><td>-0.16</td></tr><tr><td>4 + tinggi minimal tegak</td><td>2/4</td><td>1</td><td>-0.16</td></tr><tr><td>5 + konfirmasi 0.3 s</td><td>2/4</td><td>0</td><td>0.23</td></tr><tr><td>5 dengan rasio > 0.8</td><td>2/4</td><td>1</td><td>0.07</td></tr><tr><td>5 dengan vy > 250</td><td>0/4</td><td>0</td><td></td></tr></table></div>
+<div><p class="label">MOG2 + KALMAN</p><table class="angka"><tr><th>aturan</th><th>TP</th><th>FP</th><th>delay s</th></tr><tr><td>1 rasio saja</td><td>3/4</td><td>24</td><td>-0.36</td></tr><tr><td>2 rasio + vy (konsep awal)</td><td>3/4</td><td>8</td><td>-0.36</td></tr><tr><td>3 + abaikan tepi frame</td><td>2/4</td><td>4</td><td>-0.08</td></tr><tr><td>4 + tinggi minimal tegak</td><td>2/4</td><td>3</td><td>-0.08</td></tr><tr><td>5 + konfirmasi 0.3 s</td><td>2/4</td><td>0</td><td>0.23</td></tr><tr><td>5 dengan rasio > 0.8</td><td>2/4</td><td>0</td><td>0.04</td></tr><tr><td>5 dengan vy > 250</td><td>0/4</td><td>0</td><td></td></tr></table></div>
+</div>
+<p class="kecil">FP dihitung di 12 video, termasuk b04 (berdiri diam) sebagai pembanding negatif.</p></section>
+<section class="s ">
+<h2>Yang jatuh lalu diam</h2>
+<div class="dua"><img src="../results/plots/recall_terbaring.png"><img src="../results/plots/e02_jatuh_samping_jatuh.png"></div>
+<p class="kecil">Orang yang terbaring tidak bergerak hilang dari FrameDiff dan pelan-pelan diserap MOG2 ke latar.
+e02 berakhir duduk meringkuk: rasio ground truth maksimal 0,73, jadi syarat rasio &gt; 1,0 tidak pernah terpenuhi.</p></section>
+<section class="s hitam">
+<h2>Kesimpulan</h2>
+<ul class="besar">
+<li>FrameDiff menang di 9 dari 12 video dan 3&times; lebih cepat. MOG2 menang di b02 (mendekat ke kamera), m03 (occlusion), dan tipis di e01.</li>
+<li>Kalman menurunkan ID switch di FrameDiff (48 &rarr; 44), tapi menaikkannya di MOG2 (42 &rarr; 50). Saat dua orang menyatu jadi satu blob, tracker apa pun ikut salah.</li>
+<li>Aturan jatuh final: 2 dari 4 jatuh tertangkap, 0 alarm palsu di 12 video. Yang lolos: jatuh ke posisi duduk (e02) dan jatuh yang tertutup orang lewat (e04).</li>
+<li>Orang yang terbaring diam cepat hilang dari mask: recall saat terbaring hanya 26&ndash;61%.</li>
+</ul>
+<p class="kecil">kode, data, dan video: github.com/randkurn/Motion-Detection-ComVis</p></section>
+</body></html>
