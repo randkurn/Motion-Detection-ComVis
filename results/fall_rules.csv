@@ -1,0 +1,15 @@
+detector,aturan,TP,FP,FN,delay_rata2_s,video_fp
+FrameDiff,1 rasio saja,2,11,2,-0.16,b03x1 m02x1 m03x1 m04x4 e01x1 e02x1 e04x2
+FrameDiff,2 rasio + vy (konsep awal),2,6,2,-0.16,m03x1 m04x2 e01x1 e02x1 e04x1
+FrameDiff,3 + abaikan tepi frame,2,4,2,-0.16,m03x1 e01x1 e02x1 e04x1
+FrameDiff,4 + tinggi minimal tegak,2,1,2,-0.16,e02x1
+FrameDiff,5 + konfirmasi 0.3 s,2,0,2,0.23,
+FrameDiff,5 dengan rasio > 0.8,2,1,2,0.07,e02x1
+FrameDiff,5 dengan vy > 250,0,0,4,,
+MOG2,1 rasio saja,3,24,1,-0.36,b01x3 b02x3 b03x1 b04x4 m01x1 m02x2 m03x2 m04x5 e03x1 e04x2
+MOG2,2 rasio + vy (konsep awal),3,8,1,-0.36,b01x1 m02x1 m03x1 m04x3 e03x1 e04x1
+MOG2,3 + abaikan tepi frame,2,4,2,-0.08,b01x1 m02x1 m03x1 e04x1
+MOG2,4 + tinggi minimal tegak,2,3,2,-0.08,m02x1 m03x1 e04x1
+MOG2,5 + konfirmasi 0.3 s,2,0,2,0.23,
+MOG2,5 dengan rasio > 0.8,2,0,2,0.04,
+MOG2,5 dengan vy > 250,0,0,4,,
