@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+.vscode/
+.idea/
+*.tmp.mp4
+Thumbs.db
